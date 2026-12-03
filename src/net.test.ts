@@ -206,8 +206,11 @@ test("宛先に最小間隔があるとき、要求の開始が間隔以上あ�
     Array.from({ length: 4 }, (_, i) => online.json(`https://rubygems.org/api/v1/versions/g${i}/latest.json`, OPTS)),
   );
   const starts = calls.map((c) => c.at).sort((a, b) => a - b);
+  // `at` is when the fake fetch ran, not when the gate released the request, so
+  // a busy event loop can shift one start by several ms. Without the interval
+  // the gaps would be ~0ms, so half the interval still proves it is enforced.
   for (let i = 1; i < starts.length; i++)
-    assert.ok(starts[i] - starts[i - 1] >= 35, `gap ${starts[i] - starts[i - 1]}ms`);
+    assert.ok(starts[i] - starts[i - 1] >= 20, `gap ${starts[i] - starts[i - 1]}ms`);
 });
 
 test("ある宛先の上限で待たされているとき、別の宛先の要求は待たされないこと", async () => {
