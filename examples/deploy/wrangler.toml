@@ -1,0 +1,34 @@
+name = "demo-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[[hyperdrive]]
+binding = "DB"
+id = "00000000000000000000000000000000"
+
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "demo-assets"
+
+[[queues.producers]]
+binding = "JOBS"
+queue = "demo-jobs"
+
+[[queues.consumers]]
+queue = "demo-jobs"
+dead_letter_queue = "demo-jobs-dlq"
+
+[vars]
+LOG_LEVEL = "info"
+
+[triggers]
+crons = ["0 3 * * *"]
+
+# Per-environment override: a different bucket + a custom domain for production.
+[[env.production.r2_buckets]]
+binding = "ASSETS"
+bucket_name = "demo-assets-prod"
+
+[[env.production.routes]]
+pattern = "demo.example.com"
+custom_domain = true

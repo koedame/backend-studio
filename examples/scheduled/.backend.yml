@@ -1,0 +1,6 @@
+# Scheduled jobs (cron) demo. Backend Studio reads cron from every source in this
+# folder — a crontab, a GitHub Actions schedule, a Vercel crons array, a Cloudflare
+# Workers (wrangler) trigger, and a Kubernetes CronJob — and shows them grouped by
+# source with a human description and the next run. Read-only.
+tools:
+  - schedule

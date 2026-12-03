@@ -1,0 +1,27 @@
+{
+  "name": "node-api",
+  "version": "1.4.0",
+  "description": "Sample REST API used to demo the Packages area.",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.11.5",
+    "zod": "^4.6.6",
+    "pino": "^9.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0",
+    "eslint": "^9.3.0",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.12.12"
+  },
+  "optionalDependencies": {
+    "fsevents": "^2.3.3"
+  }
+}

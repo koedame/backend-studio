@@ -1,0 +1,10 @@
+# Sample project config for the Packages and CI/CD tools. Open this folder in VS
+# Code and run "Backend Studio: Open".
+
+# Tools to show. Both read project files directly, so they need no config section:
+# Packages reads package.json (run `npm install` here to see installed versions);
+# CI/CD reads .github/workflows/*.yml and cloudbuild*.yaml.
+tools:
+  - packages
+  - cicd
+  - routes

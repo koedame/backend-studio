@@ -1,0 +1,11 @@
+name = "demo-jobs"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# Cloudflare Workers cron triggers (run in UTC). Repeated per-environment triggers
+# collapse to one row each.
+[triggers]
+crons = ["0 0 1 * *", "*/15 * * * *"]
+
+[env.production.triggers]
+crons = ["0 0 1 * *", "*/15 * * * *"]

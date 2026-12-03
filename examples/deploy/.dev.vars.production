@@ -1,0 +1,3 @@
+# Local dev secrets used with `wrangler dev --env production`. Mapped to the
+# "production" environment in Backend Studio.
+API_TOKEN=prod-local-shadow

@@ -1,0 +1,9 @@
+{
+  "name": "next-app-example",
+  "private": true,
+  "dependencies": {
+    "next": "15.5.29",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  }
+}

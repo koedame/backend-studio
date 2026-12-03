@@ -1,0 +1,194 @@
+{
+  "name": "backend-studio",
+  "displayName": "Backend Studio",
+  "description": "GUI backend developer tools inside VS Code, configured per project via .backend.yml: a read-only database browser with ERD, Docker containers, environment variables, routes, packages, infrastructure as code, CI/CD and schedules.",
+  "version": "0.0.1",
+  "publisher": "koedame",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=22.18"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "backend",
+    "database",
+    "docker",
+    "erd",
+    "devtools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/koedame/backend-studio.git"
+  },
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In a workspace you have not trusted, Backend Studio does not connect to databases, run docker or show environment values: a project you did not write could point them at its own servers. Everything else stays available."
+    }
+  },
+  "activationEvents": [
+    "workspaceContains:.backend.yml",
+    "onView:backendStudio.sidebar"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "backendStudio",
+          "title": "Backend Studio",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "backendStudio": [
+        {
+          "type": "webview",
+          "id": "backendStudio.sidebar",
+          "name": "Backend Studio"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "backendStudio.open",
+        "title": "Backend Studio: Open",
+        "icon": "$(window)"
+      },
+      {
+        "command": "backendStudio.refresh",
+        "title": "Backend Studio: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "backendStudio.openConfig",
+        "title": "Backend Studio: Open .backend.yml",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "backendStudio.openCatalog",
+        "title": "Backend Studio: Open Component Catalog",
+        "icon": "$(symbol-color)"
+      },
+      {
+        "command": "backendStudio.selectCompose",
+        "title": "Backend Studio: Select Docker Compose File",
+        "icon": "$(file-symlink-file)"
+      },
+      {
+        "command": "backendStudio.addEnvFile",
+        "title": "Backend Studio: Add Env File",
+        "icon": "$(new-file)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "backendStudio.open",
+          "when": "view == backendStudio.sidebar",
+          "group": "navigation"
+        },
+        {
+          "command": "backendStudio.openConfig",
+          "when": "view == backendStudio.sidebar",
+          "group": "navigation"
+        },
+        {
+          "command": "backendStudio.refresh",
+          "when": "view == backendStudio.sidebar",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Backend Studio",
+      "properties": {
+        "backendStudio.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "ja"
+          ],
+          "default": "auto",
+          "description": "UI language for Backend Studio. 'auto' follows VS Code's display language, falling back to English."
+        },
+        "backendStudio.timezone": {
+          "type": "string",
+          "default": "auto",
+          "description": "Time zone used to display dates and times in Backend Studio — an IANA name like 'Asia/Tokyo', or 'auto' to use this machine's time zone."
+        },
+        "backendStudio.twoFingerScroll": {
+          "type": "string",
+          "enum": [
+            "pan",
+            "zoom"
+          ],
+          "default": "zoom",
+          "description": "What a two-finger scroll does on a diagram: 'zoom' zooms it, 'pan' moves it. Chrome reports a Magic Mouse or a smooth-scrolling mouse wheel the same way as a trackpad, so 'zoom' is the default to let those zoom; choose 'pan' to move the diagram with a trackpad's two fingers. A pinch always zooms."
+        },
+        "backendStudio.onlineChecks": {
+          "type": "boolean",
+          "default": false,
+          "tags": [
+            "usesOnlineServices"
+          ],
+          "description": "Look up dependency names and versions, image repositories and workflow actions on public services (OSV, package registries, Docker Hub, GitHub) to flag vulnerabilities and newer versions, and let the local image scanners (Trivy, Grype) update their vulnerability database. Off by default: nothing leaves this machine until you turn it on, and those checks show as not checked. See the README, 'Network access'."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "build:prod": "node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test 'src/**/*.test.ts' 'webview/**/*.test.ts'",
+    "test:live": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test 'src/**/*.live-test.ts'",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p webview/tsconfig.json",
+    "lint": "biome ci",
+    "format": "biome check --write",
+    "licenses": "node scripts/third-party-licenses.mjs",
+    "ci": "npm run lint && npm run typecheck && npm test && node scripts/third-party-licenses.mjs --check && npm run smoke && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/diagram-input.mjs",
+    "render": "npm run build && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/render.mjs",
+    "smoke": "npm run build && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/smoke.mjs",
+    "check:input": "npm run build && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/diagram-input.mjs",
+    "test:vscode": "npm run build && node scripts/test-vscode.mjs",
+    "prepare": "node scripts/install-hooks.mjs",
+    "vscode:prepublish": "node esbuild.mjs $([ -z \"$BS_DEV\" ] && echo --production)",
+    "package": "vsce package --no-dependencies",
+    "package:dev": "BS_DEV=1 vsce package --no-dependencies -o backend-studio-dev.vsix"
+  },
+  "dependencies": {
+    "lucide-react": "^0.460.0",
+    "pg": "^8.13.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "smol-toml": "^1.6.1",
+    "ssh2": "^1.17.0",
+    "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.12",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/ssh2": "^1.15.5",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.0.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.60.0",
+    "react-grab": "^0.1.44",
+    "typescript": "^5.7.3"
+  },
+  "overrides": {
+    "@azure/msal-node": "^7.1.0",
+    "minimatch": "^11.0.8"
+  }
+}

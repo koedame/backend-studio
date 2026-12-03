@@ -1,0 +1,11 @@
+# System maintenance crontab (user format: 5 fields + command).
+CRON_TZ=UTC
+
+# Rotate and prune logs every night at 02:30
+30 2 * * * /usr/local/bin/rotate-logs --keep 14
+
+# Liveness probe every 5 minutes
+*/5 * * * * curl -fsS http://localhost:8080/health || systemctl restart api
+
+# Weekday business-hours metrics sync
+15 9-17 * * 1-5 /opt/app/bin/sync-metrics

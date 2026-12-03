@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16
+    container_name: blog-db
+    environment:
+      # The image's superuser. init-db.sh refuses it over TCP, so it only logs in
+      # through the container's socket (`docker compose exec db psql -U postgres
+      # -d blog`) and this password is never used to connect.
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: socket-only
+      POSTGRES_DB: blog
+      # Password of the `blog` role (not a superuser, owns the database) that
+      # init-db.sh creates and that .backend.yml connects as.
+      BLOG_PASSWORD: ${PGPASSWORD:-devpassword}
+    ports:
+      # Loopback only: Backend Studio connects from this machine; nothing on the
+      # network needs the sample database.
+      - "127.0.0.1:5544:5432"
+    volumes:
+      - ./init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+      - ./init.sql:/blog/init.sql:ro
+      - blog-pgdata:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer:4
+    container_name: blog-adminer
+    depends_on:
+      - db
+
+volumes:
+  blog-pgdata:

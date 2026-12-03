@@ -1,0 +1,42 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-09
+Description: A small SAM stack — a function triggered by a queue, writing to a bucket.
+
+Parameters:
+  Stage:
+    Type: String
+    Default: prod
+    Description: Deployment stage name
+
+Resources:
+  Assets:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "demo-assets-${Stage}"
+
+  Jobs:
+    Type: AWS::SQS::Queue
+
+  JobsDlq:
+    Type: AWS::SQS::Queue
+
+  Worker:
+    Type: AWS::Serverless::Function
+    DependsOn: Assets
+    Properties:
+      Handler: index.handler
+      Runtime: nodejs20.x
+      Environment:
+        Variables:
+          BUCKET: !Ref Assets
+          QUEUE_URL: !Ref Jobs
+      Policies:
+        - SQSPollerPolicy:
+            QueueName: !GetAtt Jobs.QueueName
+
+Outputs:
+  WorkerArn:
+    Value: !GetAtt Worker.Arn
+    Description: ARN of the worker function
+  BucketName:
+    Value: !Ref Assets

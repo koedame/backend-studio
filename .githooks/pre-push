@@ -1,0 +1,8 @@
+#!/bin/sh
+# The gate. There is no server-side CI, so this is what keeps main green: every
+# push runs the same command a developer runs by hand (`npm run ci`).
+#
+# To push past a known-red gate: git push --no-verify
+set -e
+echo "pre-push: npm run ci"
+npm run ci

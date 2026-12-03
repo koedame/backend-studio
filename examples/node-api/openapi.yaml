@@ -1,0 +1,20 @@
+# Sample OpenAPI spec for the Routes tool (enable `routes` in .backend.yml to
+# see it as a declared route source).
+openapi: 3.1.0
+info:
+  title: Node API
+  version: 1.0.0
+paths:
+  /v1/items:
+    get:
+      summary: List items
+    post:
+      summary: Create an item
+  /v1/items/{itemId}:
+    get:
+      summary: Fetch one item
+    delete:
+      summary: Delete an item
+  /v1/health:
+    get:
+      summary: Liveness probe

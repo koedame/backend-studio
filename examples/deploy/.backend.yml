@@ -1,0 +1,8 @@
+# Deploy-config demo. Backend Studio reads each platform's deploy descriptor —
+# wrangler.toml (Cloudflare Workers), vercel.json (Vercel), fly.toml (Fly.io) — and
+# shows the declared service, resource bindings, environments, routes, cron triggers
+# and config vars, grouped per platform. For Cloudflare it also reads the worker's
+# sibling .dev.vars* files and lists the Worker secrets (local dev values masked,
+# .dev.vars.example keys shown as "template only"). Read-only.
+tools:
+  - platform

@@ -1,0 +1,30 @@
+# .backend.yml — Backend Studio project configuration (demo).
+# Backend Studio reads this from the open project's root and adapts which tools
+# it shows and how they connect. Edit and Backend Studio reloads automatically.
+# This is also what the Extension Development Host (F5) loads.
+
+# Areas (screens) to show, in this order. Remove this key to show every area.
+# Ids are area ids: database containers routes logs api env server platform iac
+# packages i18n cicd schedule agent. Tabs inside an area (ER図, migrations,
+# drift, … inside database) come with the area and are not listed here.
+tools:
+  - database
+  - containers
+  - api
+  - logs
+  - env
+
+# Connections shown in データベース管理. These have no host/url, so Backend Studio
+# renders demo data for them (it warns about that in the banner). For a live
+# database open examples/blog instead.
+database:
+  connections:
+    - name: 本番 DB
+      kind: PostgreSQL
+    - name: 開発 DB
+      kind: PostgreSQL
+    - name: キャッシュ
+      kind: Redis
+
+containers:
+  compose: examples/blog/docker-compose.yml

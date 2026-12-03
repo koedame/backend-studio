@@ -1,0 +1,63 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    // examples/ is fixture data, not source: the extension parses those files and
+    // several detectors record the line numbers they were found on. Reformatting
+    // them would silently move the thing under test.
+    "includes": [
+      "src/**",
+      "webview/**",
+      "scripts/**",
+      "esbuild.mjs",
+      "package.json",
+      "tsconfig.json",
+      "biome.jsonc",
+      "!examples"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all",
+      "arrowParentheses": "always"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        // TypeScript runs with `strict`, so `!` is the explicit, reviewed escape
+        // hatch. Replacing them with runtime guards would add branches that can
+        // never be taken.
+        "noNonNullAssertion": "off",
+        // Every pair it flags lives in a different component scope
+        // (`.plat-secrets td` vs `.pkg-row:hover td`) and can never match the
+        // same element. The rule only compares selector shapes, not scopes.
+        "noDescendingSpecificity": "off"
+      },
+      "suspicious": {
+        // `${…}` is data here, not a template hole: the extension parses env
+        // interpolation, CloudFormation Fn::Sub, HCL and GitHub Actions
+        // expressions, and the fixtures spell them out in plain strings.
+        "noTemplateCurlyInString": "off",
+        // `while ((m = re.exec(s)))` is the idiom every parser in src/ is built
+        // on; the extra parentheses are the intent marker.
+        "noAssignInExpressions": "off",
+        // The lists it flags render read-only rows from freshly fetched data and
+        // address rows by position (`update(i, …)`, `onDelete(i)`); no row holds
+        // uncontrolled state that a key could strand.
+        "noArrayIndexKey": "off"
+      }
+    }
+  },
+  "assist": { "enabled": false }
+}

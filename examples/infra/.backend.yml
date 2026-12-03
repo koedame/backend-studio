@@ -1,0 +1,5 @@
+# IaC demo. Backend Studio reads Terraform (.tf / .tf.json) and CloudFormation /
+# SAM templates and shows the declared resources, their dependency graph, and
+# inputs & outputs — grouped per stack. Read-only (no terraform/cfn CLI).
+tools:
+  - iac

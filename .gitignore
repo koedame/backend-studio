@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.vsix
+.DS_Store
+.render-*
+.shot-*
+.verify-*
+
+# Real projects keep .env out of git, but the example ships a throwaway one
+# (re-included here because a parent .gitignore excludes .env).
+!examples/**/.env
+.real-schema.json
+.vscode-test/

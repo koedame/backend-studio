@@ -1,0 +1,14 @@
+database:
+  connections:
+    - name: db
+      kind: PostgreSQL
+      host: 127.0.0.1
+      port: 5544
+      user: blog
+      password: ${PGPASSWORD}
+      database: blog
+tools:
+  - database
+  - containers
+containers:
+  compose: docker-compose.yml

@@ -1,0 +1,5 @@
+# Committed template documenting the secrets this worker needs. SENTRY_DSN appears
+# only here (no local value) → shows as "template only" in the Secrets panel.
+API_TOKEN=
+STRIPE_SECRET_KEY=
+SENTRY_DSN=
