@@ -17,7 +17,7 @@
     {
       "name": "laravel/framework",
       "version": "v12.73.0",
-      "source": { "type": "git", "url": "https://github.com/laravel/framework.git", "reference": "e09fc54263d1a56c" },
+      "source": { "type": "git", "url": "https://github.com/laravel/framework.git", "reference": "d091054fca4761e109b477bdca364dc93c7fd6df" },
       "description": "The Laravel Framework.",
       "homepage": "https://laravel.com",
       "license": ["MIT"],
