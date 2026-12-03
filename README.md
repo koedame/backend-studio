@@ -206,8 +206,10 @@ and are covered by the MIT license too.
 
 ### The gate
 
-There is no hosted CI. `npm run ci` **is** the build, and `.githooks/pre-push` runs
-it on every push, so nothing reaches the remote without passing. `npm install`
+There is no hosted build or test CI. `npm run ci` **is** the build, and `.githooks/pre-push` runs
+it on every push, so nothing reaches the remote without passing. The only GitHub
+Actions workflows are the weekly dependency audit (`audit.yml`) and static analysis
+(`semgrep.yml`). `npm install`
 installs the hook; `git push --no-verify` skips it when you know it is red. The
 whole gate takes about a minute.
 
@@ -292,6 +294,13 @@ scripts/render.mjs          headless screenshot harness (Playwright)
 examples/                   runnable sample projects
 docs/design-system.md       design system (source of truth) · docs/mockups/ PNGs
 ```
+
+## Contributing
+
+Issues and pull requests are welcome. [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) says
+what to send, how to keep third-party code and secrets out, and that a contribution is
+provided under the same MIT license. Report security problems privately, as described in
+[docs/SECURITY.md](docs/SECURITY.md).
 
 ## License
 
