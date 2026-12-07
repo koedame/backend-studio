@@ -206,12 +206,14 @@ and are covered by the MIT license too.
 
 ### The gate
 
-There is no hosted build or test CI. `npm run ci` **is** the build, and `.githooks/pre-push` runs
-it on every push, so nothing reaches the remote without passing. The only GitHub
-Actions workflows are the weekly dependency audit (`audit.yml`) and static analysis
-(`semgrep.yml`). `npm install`
-installs the hook; `git push --no-verify` skips it when you know it is red. The
-whole gate takes about a minute.
+`npm run ci` **is** the build. `.githooks/pre-push` runs it on every push, and the
+`CI` workflow (`ci.yml`) runs the same command on GitHub-hosted runners for every pull
+request and every push to `main`, so a pull request from a fork is checked without
+anyone installing its code on their own machine. The workflow has a read-only token
+and no secrets, and never uses `pull_request_target`. The other Actions workflows are the
+weekly dependency audit (`audit.yml`) and static analysis (`semgrep.yml` and
+`codeql.yml`). `npm install` installs the hook; `git push --no-verify` skips it when you
+know it is red (the `CI` workflow still runs). The whole gate takes about a minute.
 
 `npm run ci` = `lint` → `typecheck` → `test` → `smoke` (which builds first).
 
@@ -222,7 +224,7 @@ whole gate takes about a minute.
 | `npm test` | unit tests (`node:test`, every `*.test.ts` under `src/` and `webview/`) |
 | `npm run smoke` | builds, then renders **every** screen in headless Chromium and fails on a crash, a console error, a screen that paints nothing, or chrome whose children escape their bars — at editor width and at sidebar width |
 | `npm run test:vscode` | opens a real VS Code (downloaded into `.vscode-test/`, under xvfb on a headless Linux box) on a throwaway project and runs `src/vscode-tests` inside its extension host: Workspace Trust — in a project you have not trusted, database / docker / env requests are refused; granting trust redraws the panel and lets them through. Not part of the gate (needs the download and a display) |
-| `npm run test:live` | `*.live-test.ts` — spins up real Postgres/MySQL containers. Needs docker, not part of the gate |
+| `npm run test:live` | `*.live-test.ts` — spins up real Postgres/MySQL containers. Needs docker, not part of the gate or the `CI` workflow |
 | `npm run render [target...]` | renders the given screens to `.shot-<target>.png` for a human to look at |
 
 Adding a test file or a screen is enough for it to be covered: the test script

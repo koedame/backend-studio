@@ -1,6 +1,7 @@
 #!/bin/sh
-# The gate. There is no server-side CI, so this is what keeps main green: every
-# push runs the same command a developer runs by hand (`npm run ci`).
+# The gate. Every push runs the same command a developer runs by hand (`npm run ci`),
+# so a red build is caught before it leaves the machine. The `CI` workflow runs the
+# same command on GitHub-hosted runners for pull requests and pushes to main.
 #
 # To push past a known-red gate: git push --no-verify
 set -e
