@@ -135,6 +135,7 @@
         "backendStudio.onlineChecks": {
           "type": "boolean",
           "default": false,
+          "scope": "application",
           "tags": [
             "usesOnlineServices"
           ],

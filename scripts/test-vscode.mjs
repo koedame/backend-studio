@@ -15,7 +15,7 @@
 // DevTools protocol, to check the screens redraw when trust is granted.
 import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:net";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -71,6 +71,10 @@ writeFileSync(join(workspace, ".env"), "DB_PASSWORD=fixture-secret\n");
 // A Cloudflare Worker with a local dev secret, read by the Platform screen.
 writeFileSync(join(workspace, "wrangler.toml"), 'name = "fixture-worker"\nmain = "src/index.ts"\n');
 writeFileSync(join(workspace, ".dev.vars"), "API_TOKEN=fixture-dev-secret\n");
+// The project's own VS Code settings turn the online checks on. Only the user can
+// do that, so the extension must keep them off in every scenario.
+mkdirSync(join(workspace, ".vscode"));
+writeFileSync(join(workspace, ".vscode", "settings.json"), '{ "backendStudio.onlineChecks": true }\n');
 
 const freePort = () =>
   new Promise((ok, ng) => {

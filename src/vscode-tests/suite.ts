@@ -49,6 +49,28 @@ async function panelSaysTrusted(api: TestApi, trusted: boolean): Promise<void> {
   }
 }
 
+/** Open the panel and check the online checks it was given are off. The fixture's
+ *  .vscode/settings.json turns them on, which only the user's own settings may do. */
+async function panelHasOnlineChecksOff(api: TestApi): Promise<void> {
+  await vscode.commands.executeCommand("backendStudio.open");
+  const deadline = Date.now() + 15_000;
+  while (!api.panelHtml()?.includes("__BACKEND_STUDIO_SETTINGS__")) {
+    assert.ok(Date.now() < deadline, "the panel never rendered its settings");
+    await sleep(100);
+  }
+  assert.match(api.panelHtml() ?? "", /__BACKEND_STUDIO_SETTINGS__ = \{[^\n]*"onlineChecks":false/);
+}
+
+/** Wait until the panel, redrawn after a settings change, carries `onlineChecks`. */
+async function panelOnlineChecksBecome(api: TestApi, on: boolean): Promise<void> {
+  const want = `"onlineChecks":${on}`;
+  const deadline = Date.now() + 15_000;
+  while (!api.panelHtml()?.includes(want)) {
+    assert.ok(Date.now() < deadline, `the panel never rendered with ${want}`);
+    await sleep(100);
+  }
+}
+
 const connectsPastTrust = async (api: TestApi) => {
   // The fixture's database is a closed port: let through, the connection fails
   // with a connection error — anything but the trust message.
@@ -107,6 +129,12 @@ const untrustedTests: Test[] = [
       await panelSaysTrusted(await activate(), false);
     },
   ],
+  [
+    "信頼していないとき、ワークスペースの設定ではオンラインの確認がオンにならないこと",
+    async () => {
+      await panelHasOnlineChecksOff(await activate());
+    },
+  ],
 ];
 
 const trustedTests: Test[] = [
@@ -138,6 +166,26 @@ const trustedTests: Test[] = [
     "信頼しているとき、パネルの webview に信頼済みとして渡ること",
     async () => {
       await panelSaysTrusted(await activate(), true);
+    },
+  ],
+  [
+    "信頼しているときも、ワークスペースの設定ではオンラインの確認がオンにならないこと",
+    async () => {
+      await panelHasOnlineChecksOff(await activate());
+    },
+  ],
+  [
+    "利用者の設定でオンにすると、オンラインの確認がオンになること",
+    async () => {
+      const api = await activate();
+      await panelHasOnlineChecksOff(api);
+      const config = () => vscode.workspace.getConfiguration("backendStudio");
+      await config().update("onlineChecks", true, vscode.ConfigurationTarget.Global);
+      try {
+        await panelOnlineChecksBecome(api, true);
+      } finally {
+        await config().update("onlineChecks", undefined, vscode.ConfigurationTarget.Global);
+      }
     },
   ],
 ];
