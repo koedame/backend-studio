@@ -1,0 +1,57 @@
+name: CI
+
+# The same gate a maintainer runs by hand (`npm run ci`: lint, types, unit tests,
+# third-party license check, a render of every screen in headless Chromium, and
+# the diagram input check), run on GitHub-hosted runners so a pull request from
+# a fork is checked without anyone installing its code on their own machine.
+#
+# Nothing here needs a secret, a database, docker or VS Code, and the token is
+# read-only, so the code under test cannot write to this repository. This never
+# uses `pull_request_target`, which would hand a fork's code a write token.
+# `npm run test:live` (real database containers) and `npm run test:vscode`
+# (a real VS Code) are not part of the gate and do not run here.
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gate:
+    name: Lint, types, tests, render
+    # Pinned, not ubuntu-latest: Playwright installs its browser's system packages only on
+    # the Ubuntu releases it supports, and `latest` moves to a newer one before it does.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Lifecycle scripts stay off: `prepare` only points git at .githooks, which
+      # a CI checkout does not need.
+      - name: Install the dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Install the browser the render check uses
+        run: npx playwright install --with-deps chromium
+
+      - name: Run the gate
+        run: npm run ci
