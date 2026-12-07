@@ -107,7 +107,8 @@ Backend Studio has no server of its own: **nothing is ever sent to its publisher
 and it collects no telemetry or usage data.** It can also look up vulnerabilities
 and newer versions on public services, but **that is off by default — until you
 turn on `backendStudio.onlineChecks`, the extension makes no request to any of the
-services below.** Once on, these requests are made by the extension host (the
+services below.** The setting is read from your user settings only, so a project's
+own `.vscode/settings.json` cannot turn it on. Once on, these requests are made by the extension host (the
 screens themselves cannot reach the network), start on their own when you open the
 screen, and are the only network traffic apart from the databases, SSH hosts and
 Docker daemon you configure yourself:
@@ -183,7 +184,7 @@ Requires **Node 22.18+** (the toolchain runs TypeScript directly via `node --tes
 which needs unflagged type stripping). `.nvmrc` pins the major version.
 
 ```bash
-npm install                    # also points git at .githooks (pre-push gate)
+npm install                    # also installs the hooks in .githooks (pre-push gate)
 npx playwright install chromium  # once — the gate renders the UI in a browser
 npm run build                  # one-shot build → dist/
 npm run watch                  # rebuild on change
@@ -212,7 +213,8 @@ request and every push to `main`, so a pull request from a fork is checked witho
 anyone installing its code on their own machine. The workflow has a read-only token
 and no secrets, and never uses `pull_request_target`. The other Actions workflows are the
 weekly dependency audit (`audit.yml`) and static analysis (`semgrep.yml` and
-`codeql.yml`). `npm install` installs the hook; `git push --no-verify` skips it when you
+`codeql.yml`). `npm install` installs a copy of the hook (run it again after `.githooks`
+changes); `git push --no-verify` skips it when you
 know it is red (the `CI` workflow still runs). The whole gate takes about a minute.
 
 `npm run ci` = `lint` → `typecheck` → `test` → `smoke` (which builds first).
