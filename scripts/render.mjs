@@ -469,6 +469,25 @@ for (const target of targets) {
     const issues = await page.evaluate(chromeIssues);
     console.log(`[chrome] ${target}: ${issues.length ? `ISSUES\n      ${issues.join("\n      ")}` : "ok"}`);
   }
+  // BS_MEASURE_HIT=1 lists every visible clickable control shorter than 36px
+  // (the minimum height of a pointer-only target). Expected output: "ok".
+  if (process.env.BS_MEASURE_HIT) {
+    const short = await page.evaluate(() => {
+      const sel = "button, .btn, .tab, .side-item, .activity-item";
+      return [...document.querySelectorAll(sel)]
+        .map((el) => ({ el, r: el.getBoundingClientRect() }))
+        .filter(({ el, r }) => r.width > 0 && r.height > 0 && r.height < 35.5 && !el.closest(".diagram-node"))
+        .map(({ el, r }) => {
+          const cls = (e) => String(e.className).trim().split(/\s+/).filter(Boolean).join(".");
+          const parent = el.parentElement ? `${cls(el.parentElement)} > ` : "";
+          return `${parent}${el.tagName.toLowerCase()}.${cls(el)} "${(el.textContent || "").trim().slice(0, 20)}" h=${r.height.toFixed(1)}`;
+        });
+    });
+    const tally = {};
+    for (const s of short) tally[s] = (tally[s] || 0) + 1;
+    const lines = Object.entries(tally).map(([k, n]) => `${k} x${n}`);
+    console.log(`[hit] ${target}: ${lines.length ? `UNDER 36px\n      ${lines.join("\n      ")}` : "ok"}`);
+  }
   // BS_MEASURE_GRID=1 verifies the data-grid scroll viewport: that the rows area
   // can scroll (wide table → horizontal, tall table → vertical) and that the
   // header stays pinned to the top after scrolling (sticky), plus how many cells

@@ -269,7 +269,7 @@ select {
   align-items: center;
   gap: 10px;
   width: 100%;
-  height: 32px;
+  height: 36px;
   padding: 0 8px;
   border-radius: 7px;
   border: none;
@@ -646,7 +646,8 @@ select {
   color: var(--text-secondary);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 5px 9px;
+  padding: 0 12px;
+  min-height: 36px;
   font-size: 12px;
   cursor: pointer;
 }
@@ -1701,15 +1702,16 @@ select {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 2px;
-  gap: 2px;
+  padding: 0;
+  gap: 0;
 }
 .cicd-view button {
   border: none;
   background: transparent;
   color: var(--text-secondary);
   font-size: 11.5px;
-  padding: 4px 10px;
+  min-height: 36px;
+  padding: 0 12px;
   border-radius: 6px;
   cursor: pointer;
   white-space: nowrap;
@@ -1828,6 +1830,7 @@ select {
   align-items: center;
   gap: 10px;
   width: 100%;
+  min-height: 36px;
   padding: 8px 10px;
   border: none;
   border-radius: 7px;
@@ -2131,7 +2134,7 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 30px;
+  height: 36px;
   padding: 0 12px;
   border-radius: 7px;
   border: none;
@@ -2283,6 +2286,7 @@ body.resizing-col {
   align-items: center;
   gap: 10px;
   padding: 9px 16px;
+  min-height: 36px;
   width: 100%;
   text-align: left;
   border: none;
@@ -2550,6 +2554,9 @@ body.resizing-col {
   margin-left: auto;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
   padding: 5px;
   border: none;
   border-radius: 5px;
@@ -3064,7 +3071,8 @@ td.muted {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 0 14px;
+  min-height: 36px;
   border-radius: 8px;
   border: none;
   font-size: 12px;
@@ -3391,16 +3399,17 @@ td.muted {
   border: 1px solid var(--border);
   border-radius: 8px;
   margin: 0;
-  padding: 2px;
+  padding: 0;
   min-inline-size: auto;
-  gap: 2px;
+  gap: 0;
 }
 .erd-density button {
   border: none;
   background: transparent;
   color: var(--text-secondary);
   font-size: 11.5px;
-  padding: 4px 10px;
+  min-height: 36px;
+  padding: 0 12px;
   border-radius: 6px;
   cursor: pointer;
   white-space: nowrap;
@@ -3433,6 +3442,7 @@ td.muted {
 /* When it has warnings the chip is a button that opens the warnings list; the
    open state uses a full-perimeter ring (never a one-sided bar on a rounded box). */
 button.erd-warn-total {
+  min-height: 36px;
   border: none;
   cursor: pointer;
   font-family: inherit;
