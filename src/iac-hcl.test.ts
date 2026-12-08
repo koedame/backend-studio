@@ -38,12 +38,13 @@ resource "aws_s3_bucket" "b" { bucket = "x" }
 });
 
 test("文字列内の波括弧と ${} 補間（ネストした引用符含む）で境界を誤らないこと", () => {
-  // \${ keeps JS from interpolating; the HCL text has a real ${…} with nested
-  // quotes and braces (`join(",", x)`), plus a literal `}` inside a plain string.
+  // The HCL text has a real ${…} interpolation with nested quotes and braces
+  // (`join(",", x)`), plus a literal `}` inside a plain string. `${"${"}` emits
+  // a literal "${" without a backslash escape in the template.
   const blocks = scanBlocks(`
 resource "aws_x" "a" {
   name   = "literal-with-brace-}-inside"
-  policy = "prefix-\${jsonencode({ s = join(",", x) })}-suffix"
+  policy = "prefix-${"${"}jsonencode({ s = join(",", x) })}-suffix"
 }
 resource "aws_x" "b" { name = "b" }
 `);
