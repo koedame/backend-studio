@@ -159,7 +159,7 @@ function EnvSection({ env, showHeader, platform }: { env: PlatformEnv; showHeade
         <Panel title={t("platform.vars")}>
           {env.vars.map(([k, v]) => (
             <div className="plat-row" key={k}>
-              <KeyRound size={12} color="var(--text-muted)" />
+              <KeyRound size={12} color="var(--text-secondary)" />
               <span className="plat-name mono">{k}</span>
               <span className="plat-arrow">=</span>
               <span className="plat-target mono">{v}</span>

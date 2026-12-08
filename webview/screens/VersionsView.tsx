@@ -141,7 +141,7 @@ function UnversionedPanel({ entries }: { entries: VersionEntry[] }) {
   return (
     <div className="panel ver-unversioned">
       <div className="panel-header" title={t("packages.ver.unversioned.hint")}>
-        <Tags size={16} color="var(--text-muted)" />
+        <Tags size={16} color="var(--text-secondary)" />
         <span className="name muted">{t("packages.ver.unversioned.title", { n: entries.length })}</span>
       </div>
       {entries.map((e) => (

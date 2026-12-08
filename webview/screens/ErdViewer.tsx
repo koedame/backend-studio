@@ -766,7 +766,7 @@ function TableCard({
                   <span className="erd-idx-name">
                     <KeyRound
                       size={10}
-                      color={ix.primary ? "var(--orange)" : ix.unique ? "var(--purple)" : "var(--text-muted)"}
+                      color={ix.primary ? "var(--orange)" : ix.unique ? "var(--purple)" : "var(--text-secondary)"}
                     />
                     <span className="mono">{ix.columns}</span>
                   </span>

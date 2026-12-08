@@ -58,8 +58,7 @@ VS Code拡張機能「Backend Studio」のデザインシステムドキュメ�
 |---|---|---|
 | `text-white` | `#FFFFFF` | 強調テキスト、アクティブ項目 |
 | `text-primary` | `#E1E4EA` | 本文テキスト |
-| `text-secondary` | `#8B90A0` | 補足テキスト、説明文 |
-| `text-muted` | `#5C6070` | 非活性テキスト、プレースホルダー |
+| `text-secondary` | `#A4A9BA` | 補足テキスト、説明文、メタ情報、プレースホルダー（どの `bg-*` の上でも 4.5:1 以上） |
 
 ### 2.4 ボーダー色
 
@@ -185,7 +184,7 @@ VS Code拡張機能「Backend Studio」のデザインシステムドキュメ�
 ```
 
 - コンテナ: `bg-card`、角丸12px、ボーダー `border-subtle`
-- ヘッダー行: `bg-header`、高さ32-38px、テキスト10px SemiBold `text-muted`
+- ヘッダー行: `bg-header`、高さ32-38px、テキスト10px SemiBold `text-secondary`
 - データ行: 高さ36-48px、交互に `bg-card-hover`
 - セル内パディング: 水平16-20px
 
@@ -237,13 +236,13 @@ VS Code拡張機能「Backend Studio」のデザインシステムドキュメ�
 - 背景: `bg-input`
 - 角丸: 6-8px
 - パディング: [6-8, 10-12]px
-- アイコン: search (Lucide)、12-14px、`text-muted`
-- プレースホルダー: `text-muted`
+- アイコン: search (Lucide)、12-14px、`text-secondary`
+- プレースホルダー: `text-secondary`
 
 ### 5.7 タブバー
 
 - アクティブタブ: 下ボーダー2px（セマンティック色）、テキスト `text-white`
-- 非アクティブタブ: ボーダーなし、テキスト `text-muted`
+- 非アクティブタブ: ボーダーなし、テキスト `text-secondary`
 - タブ内パディング: [6-10, 12-16]px
 - バッジ: `bg-badge` または セマンティック背景色
 
@@ -325,7 +324,7 @@ VS Code拡張機能「Backend Studio」のデザインシステムドキュメ�
 ## 8. ダークテーマの設計方針
 
 - 背景のコントラスト比を段階的に設計: `bg-main` (最暗) → `bg-sidebar` → `bg-card` → `bg-card-hover` (最明)
-- テキストは白系3段階 (`text-white` / `text-primary` / `text-secondary`) + 非活性 (`text-muted`)
+- テキストは白系3段階 (`text-white` / `text-primary` / `text-secondary`)。非活性は色でなく opacity で示す
 - セマンティックカラーは鮮やかすぎず、暗色背景に調和する彩度に調整
 - ボーダーは控えめ（`#363944`）で、区切りを認識できるが主張しない
 
