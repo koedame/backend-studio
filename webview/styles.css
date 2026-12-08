@@ -33,12 +33,14 @@
   /* text */
   --text-white: #ffffff;
   --text-primary: #e1e4ea;
-  --text-secondary: #8b90a0;
-  --text-muted: #5c6070;
+  --text-secondary: #a4a9ba;
 
   /* borders */
   --border: #363944;
   --border-subtle: #2c2f38;
+
+  /* motion */
+  --motion: 0.12s;
 
   /* fonts */
   --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -133,7 +135,7 @@ select {
   width: 100%;
   border: none;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 12px;
 }
 .launcher .config-link:hover {
@@ -230,7 +232,7 @@ select {
   background: var(--warn-bg);
 }
 .config-problem-path {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 11px;
   flex-shrink: 0;
 }
@@ -259,7 +261,7 @@ select {
   font-weight: 600;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding: 0 8px 4px;
 }
 .activity-item {
@@ -378,7 +380,7 @@ select {
 }
 .add-detect:hover {
   color: var(--text-primary);
-  border-color: var(--text-muted);
+  border-color: var(--text-secondary);
 }
 .add-detected {
   display: flex;
@@ -429,7 +431,7 @@ select {
 }
 .add-detected-addr {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-left: auto;
 }
 .add-field {
@@ -462,7 +464,7 @@ select {
 }
 .add-field-hint {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* Per-field env-variable picker: a {} button that opens a grouped popover. */
@@ -488,7 +490,7 @@ select {
   border-radius: 5px;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   cursor: pointer;
 }
 .add-field-var:hover {
@@ -528,7 +530,7 @@ select {
 }
 .var-pop-file {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding: 6px 8px 3px;
   border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 2px;
@@ -552,7 +554,7 @@ select {
 .var-pop-empty {
   padding: 8px;
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .add-error {
   font-size: 12px;
@@ -607,7 +609,7 @@ select {
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin: 0 0 12px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--border-subtle);
@@ -633,7 +635,7 @@ select {
 }
 .tool-row-meta {
   font-size: 11.5px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .tool-remove {
   margin-left: auto;
@@ -660,7 +662,7 @@ select {
 }
 .tools-active-note {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin: 10px 0 0;
 }
 
@@ -724,7 +726,7 @@ select {
   max-width: 720px;
 }
 .settings-subtitle {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 12px;
   margin: 0 0 18px;
 }
@@ -736,7 +738,7 @@ select {
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin: 0 0 8px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--border-subtle);
@@ -760,7 +762,7 @@ select {
 }
 .settings-desc {
   font-size: 11.5px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin: 0;
   line-height: 1.5;
 }
@@ -919,7 +921,7 @@ select {
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-bottom: 8px;
   display: flex;
   align-items: center;
@@ -936,7 +938,7 @@ select {
 }
 .mig-empty {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding: 6px 2px;
 }
 .mig-item {
@@ -956,8 +958,8 @@ select {
   text-align: left;
   cursor: pointer;
   transition:
-    border-color 0.12s,
-    background 0.12s;
+    border-color var(--motion),
+    background var(--motion);
 }
 .mig-row:hover {
   background: var(--bg-card-hover);
@@ -973,7 +975,7 @@ select {
 }
 .mig-version {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   flex-shrink: 0;
   min-width: 110px;
 }
@@ -1024,7 +1026,7 @@ select {
 }
 .mig-detail-version {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   flex-shrink: 0;
 }
 .mig-detail-name {
@@ -1036,7 +1038,7 @@ select {
 .mig-detail-close {
   background: none;
   border: none;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
@@ -1086,7 +1088,7 @@ select {
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-bottom: 6px;
 }
 .mig-detail-sql-head.up {
@@ -1121,7 +1123,7 @@ select {
 }
 .mig-detail-missing {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   line-height: 1.5;
   user-select: text;
 }
@@ -1141,12 +1143,12 @@ select {
 }
 .pkg-head-version {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .pkg-head-path {
   margin-left: auto;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .pkg-partial {
   display: flex;
@@ -1187,7 +1189,7 @@ select {
   color: var(--text-primary);
 }
 .pkg-loading {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* .pkg-detail fills the docked .detail-sidebar (no floating card of its own). */
@@ -1212,7 +1214,7 @@ select {
 .pkg-detail-close {
   background: none;
   border: none;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
@@ -1247,7 +1249,7 @@ select {
   width: 90px;
   flex-shrink: 0;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .pkg-kv dd {
   margin: 0;
@@ -1281,7 +1283,7 @@ select {
 .pkg-detail-note {
   margin-top: 12px;
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   line-height: 1.5;
   user-select: text;
 }
@@ -1294,7 +1296,7 @@ select {
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-bottom: 8px;
 }
 .pkg-deps-list {
@@ -1335,13 +1337,13 @@ select {
 }
 .pkg-dep-range {
   margin-left: auto;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   flex-shrink: 0;
 }
 .pkg-deps-none {
   margin-top: 18px;
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* Vulnerability overlay (OSV) — at-a-glance row badge + detail-panel advisories */
@@ -1368,7 +1370,7 @@ select {
   gap: 5px;
   margin-left: auto;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 /* A second checking chip (updates) groups right after the first, not its own auto-gap. */
 .pkg-update-checking {
@@ -1462,13 +1464,13 @@ select {
 }
 .pkg-vulns-loading {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding: 4px 0;
 }
 .pkg-vulns-source {
   margin-top: 8px;
   font-size: 10.5px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .pkg-vulns-source a {
   color: inherit;
@@ -1495,7 +1497,7 @@ select {
   gap: 8px;
 }
 .pkg-advisory-top svg {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   flex-shrink: 0;
 }
 .pkg-advisory-id {
@@ -1517,7 +1519,7 @@ select {
   margin-left: auto;
 }
 .pkg-advisory-fix.nofix {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .pkg-sev {
   font-size: 9px;
@@ -1562,7 +1564,7 @@ select {
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .pkg-graph-count {
   color: var(--text-secondary);
@@ -1617,10 +1619,10 @@ select {
   align-items: center;
   gap: 6px;
   font-size: 10px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .pkg-gnode-tag {
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.3px;
   text-transform: uppercase;
@@ -1690,7 +1692,7 @@ select {
 .cicd-head-path {
   margin-left: auto;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 /* List ⇄ Flow segmented toggle — full-background active state (no one-sided
    accent on the rounded pills), matching the ERD density control. */
@@ -1744,7 +1746,7 @@ select {
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .cicd-trigger {
   display: inline-flex;
@@ -1762,7 +1764,7 @@ select {
   flex-shrink: 0;
 }
 .cicd-trigger-detail {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 11px;
 }
 
@@ -1834,7 +1836,7 @@ select {
   color: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background 0.12s;
+  transition: background var(--motion);
 }
 .cicd-step:hover {
   background: var(--bg-card-hover);
@@ -1861,7 +1863,7 @@ select {
 .cicd-step-uses {
   margin-left: auto;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   flex-shrink: 0;
 }
 /* Action update overlay (GitHub tags): a bump-colored ↑ pill after the step's
@@ -1920,7 +1922,7 @@ select {
   align-items: center;
   gap: 6px;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   cursor: help;
 }
 
@@ -1946,7 +1948,7 @@ select {
 .cicd-detail-close {
   background: none;
   border: none;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
@@ -1972,7 +1974,7 @@ select {
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-bottom: 6px;
 }
 .cicd-uses {
@@ -2023,7 +2025,7 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 28px;
+  height: 36px;
   padding: 0 8px;
   border-radius: 7px;
   background: var(--bg-input);
@@ -2100,11 +2102,11 @@ select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 11px;
-  height: 11px;
+  min-width: 13px;
+  height: 13px;
   padding: 0 2px;
   border-radius: 4px;
-  font-size: 7px;
+  font-size: 9px;
   font-weight: 800;
   line-height: 1;
   border: 1.5px solid var(--bg-header);
@@ -2297,7 +2299,7 @@ body.resizing-col {
 }
 .side-item .sub {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .side-item .stack {
   display: flex;
@@ -2315,7 +2317,7 @@ body.resizing-col {
   flex-shrink: 0;
   padding-left: 8px;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
 /* Right column of a manifest item: dep count, with vuln/update mini-badges stacked
@@ -2380,7 +2382,7 @@ body.resizing-col {
 .cicd-timeout {
   margin-left: 8px;
   font-size: 10.5px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   cursor: help;
 }
 .cicd-detail-warns {
@@ -2552,7 +2554,7 @@ body.resizing-col {
   border: none;
   border-radius: 5px;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   cursor: pointer;
 }
 .tool-conn-del:hover {
@@ -2599,7 +2601,7 @@ body.resizing-col {
 }
 .btn-ghost:hover {
   color: var(--text-primary);
-  border-color: var(--text-muted);
+  border-color: var(--text-secondary);
 }
 .panel-header {
   display: flex;
@@ -2639,7 +2641,7 @@ body.resizing-col {
 .list-toolbar-count {
   margin-left: auto;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 /* ============ data tab: filters + paging + sql log ============ */
 .filter-active-chip {
@@ -2742,7 +2744,7 @@ th.th-sort.sorted {
 }
 .pager-range {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .pager-spacer {
   flex: 1;
@@ -2752,7 +2754,7 @@ th.th-sort.sorted {
   align-items: center;
   gap: 7px;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .pager-limit select,
 .pager-goto input {
@@ -2804,7 +2806,7 @@ th.th-sort.sorted {
   color: var(--text-secondary);
 }
 .sqllog-meta {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .sqllog-error-badge {
   padding: 1px 8px;
@@ -2826,7 +2828,7 @@ th.th-sort.sorted {
 .sqllog-params {
   margin-top: 6px;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   user-select: text;
 }
 .sqllog-error {
@@ -2846,7 +2848,7 @@ th.th-sort.sorted {
 .side-empty {
   padding: 8px 12px;
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* ============ db settings (server parameters) ============ */
@@ -2867,7 +2869,7 @@ th.th-sort.sorted {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.4px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   border-bottom: 1px solid var(--border-subtle);
 }
 .db-setting {
@@ -2890,7 +2892,7 @@ th.th-sort.sorted {
   color: var(--text-primary);
 }
 .db-setting-unit {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .db-setting-desc {
   font-size: 11px;
@@ -2931,7 +2933,7 @@ th.th-sort.sorted {
 }
 .clog-ts {
   flex-shrink: 0;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .clog-text {
   color: var(--text-primary);
@@ -2950,7 +2952,7 @@ thead th {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.4px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 tbody td {
   padding: 11px 20px;
@@ -3082,8 +3084,8 @@ td.muted {
   background: var(--red-bg);
 }
 .icon-btn {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   border-radius: 6px;
   border: none;
   display: inline-flex;
@@ -3111,7 +3113,7 @@ td.muted {
   padding: 6px 12px;
   border-radius: 8px;
   background: var(--bg-input);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   min-width: 220px;
   font-size: 12px;
 }
@@ -3124,7 +3126,7 @@ td.muted {
   flex: 1;
 }
 .search input::placeholder {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* ============ empty-state (unbuilt screens) ============ */
@@ -3323,8 +3325,8 @@ td.muted {
   padding: 2px;
 }
 .diagram-controls button {
-  min-width: 28px;
-  height: 28px;
+  min-width: 36px;
+  height: 36px;
   padding: 0 6px;
   border: none;
   border-radius: 6px;
@@ -3360,7 +3362,7 @@ td.muted {
   color: inherit;
   text-align: left;
   cursor: pointer;
-  transition: opacity 0.12s;
+  transition: opacity var(--motion);
 }
 .diagram-node.sel > * {
   box-shadow: 0 0 0 2px var(--blue);
@@ -3426,7 +3428,7 @@ td.muted {
   background: var(--warn-bg);
 }
 .erd-warn-total.none {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 /* When it has warnings the chip is a button that opens the warnings list; the
    open state uses a full-perimeter ring (never a one-sided bar on a rounded box). */
@@ -3449,7 +3451,7 @@ button.erd-warn-total {
   height: 32px;
 }
 .erd-search svg {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   flex-shrink: 0;
 }
 .erd-search input {
@@ -3462,7 +3464,7 @@ button.erd-warn-total {
 }
 .erd-search-count {
   font-size: 10px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   background: var(--bg-input);
   border-radius: 9px;
   padding: 1px 7px;
@@ -3518,7 +3520,7 @@ button.erd-warn-total {
   flex-shrink: 0;
 }
 .erd-col-type {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 11px;
   white-space: nowrap;
 }
@@ -3543,7 +3545,7 @@ button.erd-warn-total {
 }
 .erd-null {
   font-size: 9px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: 3px;
   padding: 0 3px;
@@ -3555,7 +3557,7 @@ button.erd-warn-total {
 .erd-col-comment {
   margin-top: 3px;
   font-size: 10.5px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-style: italic;
 }
 .erd-warn-mark {
@@ -3595,7 +3597,7 @@ button.erd-warn-total {
 .erd-ondelete-chip {
   display: inline-flex;
   align-items: center;
-  font-size: 8.5px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.3px;
   padding: 1px 5px;
@@ -3612,7 +3614,7 @@ button.erd-warn-total {
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .erd-idx {
   display: flex;
@@ -3633,10 +3635,10 @@ button.erd-warn-total {
   text-overflow: ellipsis;
 }
 .erd-idx-kind {
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.3px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   flex-shrink: 0;
 }
 
@@ -3681,7 +3683,7 @@ button.erd-warn-total {
   margin-left: auto;
   background: none;
   border: none;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
@@ -3698,7 +3700,7 @@ button.erd-warn-total {
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin: 12px 0 6px;
 }
 .erd-detail-col {
@@ -3727,7 +3729,7 @@ button.erd-warn-total {
   align-items: center;
   gap: 8px;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .erd-detail-ref {
   font-size: 10.5px;
@@ -3736,7 +3738,7 @@ button.erd-warn-total {
 }
 .erd-detail-comment {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-style: italic;
   margin-top: 3px;
 }
@@ -3862,7 +3864,7 @@ button.erd-warn-total {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.3px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .infra-profile-tag,
 .docker-profile-tag {
@@ -3883,7 +3885,7 @@ button.erd-warn-total {
   align-items: center;
   gap: 6px;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .infra-runtime-loading svg {
   animation: spin 1s linear infinite;
@@ -3928,7 +3930,7 @@ button.erd-warn-total {
   align-items: center;
   gap: 6px;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .infra-img-unavail {
   cursor: help;
@@ -4036,7 +4038,7 @@ button.erd-warn-total {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.4px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .infra-net-box,
 .arch-net-box {
@@ -4066,7 +4068,7 @@ button.erd-warn-total {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.4px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* Diagram + detail panel below (double-click a resource), mirroring the ERD */
@@ -4086,7 +4088,7 @@ button.erd-warn-total {
   padding: 8px 16px;
   border-top: 1px solid var(--border);
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   background: var(--bg-header);
 }
 .infra-detail {
@@ -4118,7 +4120,7 @@ button.erd-warn-total {
   display: inline-flex;
   border: none;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   cursor: pointer;
   padding: 2px;
 }
@@ -4141,7 +4143,7 @@ button.erd-warn-total {
   width: 110px;
   flex-shrink: 0;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .infra-detail-row dd {
   margin: 0;
@@ -4160,7 +4162,7 @@ button.erd-warn-total {
 /* ============ Scheduled jobs (cron, read-only) ============ */
 .list-count {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .sched-group {
   margin-bottom: 16px;
@@ -4168,7 +4170,7 @@ button.erd-warn-total {
 .sched-file {
   margin-left: 8px;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .sched-rows {
   padding: 6px;
@@ -4189,7 +4191,7 @@ button.erd-warn-total {
   color: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background 0.12s;
+  transition: background var(--motion);
 }
 .sched-row:hover {
   background: var(--bg-card-hover);
@@ -4250,7 +4252,7 @@ button.erd-warn-total {
 }
 .sched-next-abs {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 .sched-invalid {
@@ -4278,7 +4280,7 @@ button.erd-warn-total {
 }
 .sched-name {
   font-size: 11.5px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* .sched-detail fills the docked .detail-sidebar (no floating card of its own). */
@@ -4303,7 +4305,7 @@ button.erd-warn-total {
 .sched-detail-close {
   background: none;
   border: none;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
@@ -4324,7 +4326,7 @@ button.erd-warn-total {
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-bottom: 6px;
 }
 .sched-detail-human {
@@ -4377,7 +4379,7 @@ button.erd-warn-total {
 }
 .sched-run-rel {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* ============ Schema drift (declared vs live, read-only) ============ */
@@ -4394,7 +4396,7 @@ button.erd-warn-total {
 }
 .drift-tool {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .drift-group {
   margin-bottom: 16px;
@@ -4456,10 +4458,10 @@ button.erd-warn-total {
   font-size: 12px;
 }
 .drift-declared {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .drift-arrow {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .drift-actual {
   color: var(--text-primary);
@@ -4495,7 +4497,7 @@ button.erd-warn-total {
 .plat-file {
   margin-left: auto;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .plat-env {
   margin-bottom: 14px;
@@ -4510,7 +4512,7 @@ button.erd-warn-total {
 }
 .plat-env-empty {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding: 6px 2px;
 }
 .plat-group {
@@ -4549,7 +4551,7 @@ button.erd-warn-total {
   color: var(--text-primary);
 }
 .plat-arrow {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 12px;
 }
 .plat-target {
@@ -4564,14 +4566,14 @@ button.erd-warn-total {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.3px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   background: var(--bg-input);
   border-radius: 4px;
   padding: 1px 6px;
 }
 .plat-hint {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding: 6px 10px 2px;
 }
 .plat-secrets {
@@ -4582,7 +4584,7 @@ button.erd-warn-total {
   text-align: left;
   font-size: 11px;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding: 6px 10px;
   border-bottom: 1px solid var(--border);
 }
@@ -4605,7 +4607,7 @@ button.erd-warn-total {
   font-weight: 600;
 }
 .plat-no {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .plat-secret-val {
   display: inline-flex;
@@ -4615,7 +4617,7 @@ button.erd-warn-total {
   color: var(--text-secondary);
 }
 .plat-remote {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 12px;
 }
 .plat-remote svg {
@@ -4646,7 +4648,7 @@ button.erd-warn-total {
 .iac-file {
   margin-left: auto;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .iac-provider {
   font-size: 10px;
@@ -4711,7 +4713,7 @@ button.erd-warn-total {
 .iac-detail-hint {
   padding: 9px 4px;
   font-size: 11.5px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   border-top: 1px solid var(--border-subtle);
 }
 .iac-detail-below {
@@ -4735,7 +4737,7 @@ button.erd-warn-total {
 .iac-detail-close {
   background: none;
   border: none;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   cursor: pointer;
   padding: 2px;
 }
@@ -4758,7 +4760,7 @@ button.erd-warn-total {
   width: 96px;
   flex-shrink: 0;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .iac-detail-row dd {
   margin: 0;
@@ -4831,11 +4833,11 @@ button.erd-warn-total {
 .iac-dep-count {
   margin-left: auto;
   font-size: 10px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .iac-empty-row {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding: 10px 12px;
 }
 
@@ -4887,7 +4889,7 @@ button.erd-warn-total {
 }
 .iac-io-desc {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   user-select: text;
 }
 
@@ -4903,7 +4905,7 @@ button.erd-warn-total {
 }
 .arch-scope {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   min-width: 0;
 }
 .arch-toggle {
@@ -4937,7 +4939,7 @@ button.erd-warn-total {
   width: 100%;
   height: 100%;
   justify-content: center;
-  border: 1.5px dashed var(--text-muted);
+  border: 1.5px dashed var(--text-secondary);
   border-radius: 22px;
   color: var(--text-secondary);
   font-size: 12px;
@@ -4952,7 +4954,7 @@ button.erd-warn-total {
 .arch-members .arch-member-type {
   margin-left: 8px;
   font-size: 10px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .arch-prov-box {
   position: absolute;
@@ -4999,7 +5001,7 @@ button.erd-warn-total {
   padding: 0 5px;
   border-radius: 6px;
   background: var(--bg-badge);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 9px;
   font-weight: 700;
   pointer-events: auto;
@@ -5038,7 +5040,7 @@ button.erd-warn-total {
 .erd-detail-enum-label {
   flex-shrink: 0;
   font-size: 10.5px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .erd-detail-enum .mono {
   color: var(--text-secondary);
@@ -5106,7 +5108,7 @@ button.erd-warn-total {
   background: var(--red-bg);
 }
 .route-method.unknown {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   background: var(--bg-badge);
   cursor: help;
   font-family: inherit;
@@ -5132,7 +5134,7 @@ button.erd-warn-total {
   background: var(--teal-bg);
 }
 .route-render.rm-default {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   background: var(--bg-badge);
 }
 .route-render.rm-client {
@@ -5159,7 +5161,7 @@ button.erd-warn-total {
 .route-detail-section h4 {
   margin: 0 0 6px;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -5277,7 +5279,7 @@ button.erd-warn-total {
   align-items: center;
   gap: 6px;
   font-size: 11.5px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .pf-env select {
   font-size: 11.5px;
@@ -5329,7 +5331,7 @@ button.erd-warn-total {
 }
 .pf-node-sub {
   font-size: 10px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 .pf-node-cron {
@@ -5420,7 +5422,7 @@ button.erd-warn-total {
 }
 .cg-node-sub {
   font-size: 10px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 .cg-node-entries {
@@ -5457,7 +5459,7 @@ button.erd-warn-total {
   gap: 6px;
   margin-left: 14px;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   cursor: help;
 }
 
@@ -5495,7 +5497,7 @@ button.erd-warn-total {
 .cc-matcher-label {
   font-size: 10px;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -5513,7 +5515,7 @@ button.erd-warn-total {
   background: var(--bg-badge);
 }
 .cc-cmd-icon {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   flex-shrink: 0;
 }
 .cc-cmd-text {
@@ -5555,4 +5557,12 @@ button.erd-warn-total {
   font-weight: 500;
   color: var(--text-secondary);
   background: var(--bg-badge);
+}
+
+/* Motion: under reduced motion the one-shot transitions stop (--motion is 0s);
+   the looping progress indicators (skeleton shimmer, spinner) keep running. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0s;
+  }
 }

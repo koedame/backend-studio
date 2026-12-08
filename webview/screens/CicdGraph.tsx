@@ -82,11 +82,19 @@ export function CicdGraph({ screen, tabs, context }: ScreenProps) {
               {/* The swatches are decoration — each one is read out by the label
                *  that follows it. */}
               <svg width="22" height="8" aria-hidden="true">
-                <line x1="1" y1="4" x2="21" y2="4" stroke="var(--text-muted)" strokeWidth="1.5" />
+                <line x1="1" y1="4" x2="21" y2="4" stroke="var(--text-secondary)" strokeWidth="1.5" />
               </svg>
               {t("cicd.graph.legend.declared")}
               <svg width="22" height="8" aria-hidden="true">
-                <line x1="1" y1="4" x2="21" y2="4" stroke="var(--text-muted)" strokeWidth="1.5" strokeDasharray="5 3" />
+                <line
+                  x1="1"
+                  y1="4"
+                  x2="21"
+                  y2="4"
+                  stroke="var(--text-secondary)"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 3"
+                />
               </svg>
               {t("cicd.graph.legend.inferred")}
             </span>
